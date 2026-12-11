@@ -59,14 +59,19 @@ fig.show()
 
 #### Style 3d scatter plot
 
-It is possible to customize the style of the figure through the parameters of `px.scatter_3d` for some options, or by updating the traces or the layout of the figure through `fig.update`.
+Pass the column of per-point sizes to `px.scatter_3d` with `size`. When
+`color` is categorical, Plotly Express creates a trace for each category and
+uses the matching sizes for its points. Calling
+`fig.update_traces(marker_size=sizes)` with a full-data array applies that same
+array to every trace. Use `size_max` to control the maximum marker size.
 
 ```python
 import plotly.express as px
 df = px.data.iris()
-fig = px.scatter_3d(df, x='sepal_length', y='sepal_width', z='petal_width',
-              color='petal_length', size='petal_length', size_max=18,
-              symbol='species', opacity=0.7)
+fig = px.scatter_3d(
+    df, x='sepal_length', y='sepal_width', z='petal_width',
+    color='species', size='petal_length', size_max=18, opacity=0.7,
+)
 
 # tight layout
 fig.update_layout(margin=dict(l=0, r=0, b=0, t=0))
