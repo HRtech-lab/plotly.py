@@ -75,6 +75,20 @@ fig = px.scatter(df, x='gdpPercap', y='lifeExp', color='continent', size='pop',
 fig.show()
 ```
 
+### Showing X-Axis Labels Above Empty Facets
+
+By default, shared x-axes show tick labels and axis titles only on the bottom row. When four days wrap into three columns, only the first column has a plot in that row. Use `update_xaxes` to show labels above the two empty cells while keeping the axes linked. Rows are numbered from the bottom, so the top row here is `row=2`.
+
+```python
+import plotly.express as px
+df = px.data.tips()
+fig = px.histogram(df, x="total_bill", facet_col="day", facet_col_wrap=3,
+                   labels={"total_bill": "Total bill ($)"})
+for col in (2, 3):
+    fig.update_xaxes(row=2, col=col, showticklabels=True, title_text="Total bill ($)")
+fig.show()
+```
+
 ### Histogram Facet Grids
 
 ```python
